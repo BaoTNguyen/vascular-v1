@@ -46,10 +46,14 @@ COPY --from=capillaries src /opt/capillaries/src
 COPY --from=arteries pyproject.toml /tmp/arteries/pyproject.toml
 
 # a host checkout's egg-info comes along in the copy and setuptools can't touch it
-RUN rm -rf /opt/capillaries/src/*.egg-info /opt/heart-src/src/*.egg-info \
+# litellm is pinned to 1.103.10: with no pin the resolver walks back to 1.83.0
+# (14 known advisories), and 1.107.0 was a compromised release (2026-10-21).
+# 1.103.10 also lets filelock 4.x in (1.104+ caps it below 4.0).
+RUN printf 'litellm==1.103.10\n' > /tmp/constraints.txt \
+ && rm -rf /opt/capillaries/src/*.egg-info /opt/heart-src/src/*.egg-info \
  && uv pip install --system --no-cache --reinstall-package heart /opt/heart-src /opt/capillaries \
-        -r /tmp/arteries/pyproject.toml --extra ontology \
- && rm -rf /tmp/arteries
+        -c /tmp/constraints.txt -r /tmp/arteries/pyproject.toml --extra ontology \
+ && rm -rf /tmp/arteries /tmp/constraints.txt
 
 # Rust, for pulse (and any component ported later). The toolchain is copied from
 # the official image at a pinned version; gcc + libc6-dev are the linker cargo
