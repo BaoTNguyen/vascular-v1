@@ -1,6 +1,6 @@
 # About
 
-[![install](https://github.com/BaoTNguyen/vascular/actions/workflows/install.yml/badge.svg)](https://github.com/BaoTNguyen/vascular/actions/workflows/install.yml)
+[![install](https://github.com/BaoTNguyen/vascular-v1/actions/workflows/install.yml/badge.svg)](https://github.com/BaoTNguyen/vascular-v1/actions/workflows/install.yml)
 
 vascular is the software factory monorepo: the whole agent stack in one clone.
 Each directory here is a git submodule pointing at its own repo. Nothing is
@@ -10,12 +10,12 @@ already expect of each other.
 
 | repo | what it does | needs beside it |
 |---|---|---|
-| [heart](https://github.com/BaoTNguyen/heart) | runs coding agents: orchestration, sandbox, verification | nothing (arteries optional) |
-| [plexus](https://github.com/BaoTNguyen/plexus) | turns a goal into features and lands them through heart | heart |
-| [capillaries](https://github.com/BaoTNguyen/capillaries) | retrieves the right prompt or skill for a situation | nothing (arteries optional) |
-| [arteries](https://github.com/BaoTNguyen/arteries) | memory and tracing for agent sessions | capillaries |
-| [marrow](https://github.com/BaoTNguyen/marrow) | RL training on heart's episodes (GPU) | heart |
-| [pulse](https://github.com/BaoTNguyen/pulse) | the event journal: collects every component's events, one query API | nothing |
+| [heart](https://github.com/BaoTNguyen/heart-python) | runs coding agents: orchestration, sandbox, verification | nothing (arteries optional) |
+| [plexus](https://github.com/BaoTNguyen/plexus-python) | turns a goal into features and lands them through heart | heart |
+| [capillaries](https://github.com/BaoTNguyen/capillaries-python) | retrieves the right prompt or skill for a situation | nothing (arteries optional) |
+| [arteries](https://github.com/BaoTNguyen/arteries-python) | memory and tracing for agent sessions | capillaries |
+| [marrow](https://github.com/BaoTNguyen/marrow-python) | RL training on heart's episodes (GPU) | heart |
+| [pulse](https://github.com/BaoTNguyen/pulse-rust) | the event journal: collects every component's events, one query API | nothing |
 
 ```text
 plexus ──> heart ··> arteries <──> capillaries
@@ -30,7 +30,7 @@ pulse  <·· every component appends events to ~/.vascular/spool/events; pulse i
 (plexus needs 3.11+; the other four run on 3.10).
 
 ```bash
-git clone --recursive https://github.com/BaoTNguyen/vascular && cd vascular
+git clone --recursive https://github.com/BaoTNguyen/vascular-v1 vascular && cd vascular
 for r in heart plexus arteries capillaries; do (cd $r && uv sync && uv run pytest -q) || echo "^ $r failed"; done
 (cd marrow && uv run --only-group dev pytest -q)
 ```
@@ -60,8 +60,8 @@ that repo's README:
 
 ```bash
 mkdir stack && cd stack
-git clone https://github.com/BaoTNguyen/heart
-git clone https://github.com/BaoTNguyen/plexus    # plexus needs heart next to it
+git clone https://github.com/BaoTNguyen/heart-python heart
+git clone https://github.com/BaoTNguyen/plexus-python plexus    # plexus needs heart next to it
 ```
 
 None of these packages is on PyPI. `uv add heart` or `uv tool install heart`
@@ -148,6 +148,21 @@ Tests pass on a bare machine. What they can't reach, they skip:
 - **Docker and an agent CLI** (claude, codex, ...): heart runs agents in a
   sandbox. `plexus doctor` lists what this box is still missing.
 - **GPUs**: marrow training only.
+
+## Status: frozen
+
+This is v1, archived in November 2026. The repos carry their language in the
+name (`heart-python`, `pulse-rust`) so the plain names are free for the
+rework.
+
+Sandboxed runs no longer work on current Docker. heart's only sandbox mode,
+`HEART_SANDBOX=docker-sbx`, drives the experimental `docker sandbox` plugin,
+which Docker Desktop removed in 4.80.0 (2026-06-29). On Desktop 4.97 even the
+4.79 plugin fails ("this feature is not available yet"), because the backend is
+gone too. Everything else still passes on a fresh clone, as of 2026-11-27.
+The last sandboxed run was the replay baseline on 2026-10-28: 15 of 20 tasks
+landed for $20.76, with a median lead time of 4.1 minutes. Its results are in
+`plexus/evals/results/`.
 
 ## Both layouts on one machine
 

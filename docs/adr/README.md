@@ -25,8 +25,8 @@ table is stale.
 ## In each repo
 
 Decisions one repo's code enforces live in that repo:
-[heart](https://github.com/BaoTNguyen/heart/tree/main/docs/adr),
-[plexus](https://github.com/BaoTNguyen/plexus/tree/main/docs/adr),
-[pulse](https://github.com/BaoTNguyen/pulse/tree/main/docs/adr),
-[arteries](https://github.com/BaoTNguyen/arteries/tree/main/docs/adr),
-[capillaries](https://github.com/BaoTNguyen/capillaries/tree/main/docs/adr).
+[heart](https://github.com/BaoTNguyen/heart-python/tree/main/docs/adr),
+[plexus](https://github.com/BaoTNguyen/plexus-python/tree/main/docs/adr),
+[pulse](https://github.com/BaoTNguyen/pulse-rust/tree/main/docs/adr),
+[arteries](https://github.com/BaoTNguyen/arteries-python/tree/main/docs/adr),
+[capillaries](https://github.com/BaoTNguyen/capillaries-python/tree/main/docs/adr).
