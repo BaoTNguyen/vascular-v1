@@ -1,24 +1,24 @@
 [submodule "arteries"]
 	path = arteries
-	url = https://github.com/BaoTNguyen/arteries.git
+	url = https://github.com/BaoTNguyen/arteries-python.git
 	branch = main
 [submodule "capillaries"]
 	path = capillaries
-	url = https://github.com/BaoTNguyen/capillaries.git
+	url = https://github.com/BaoTNguyen/capillaries-python.git
 	branch = main
 [submodule "heart"]
 	path = heart
-	url = https://github.com/BaoTNguyen/heart.git
+	url = https://github.com/BaoTNguyen/heart-python.git
 	branch = main
 [submodule "marrow"]
 	path = marrow
-	url = https://github.com/BaoTNguyen/marrow.git
+	url = https://github.com/BaoTNguyen/marrow-python.git
 	branch = main
 [submodule "plexus"]
 	path = plexus
-	url = https://github.com/BaoTNguyen/plexus.git
+	url = https://github.com/BaoTNguyen/plexus-python.git
 	branch = main
 [submodule "pulse"]
 	path = pulse
-	url = https://github.com/BaoTNguyen/pulse.git
+	url = https://github.com/BaoTNguyen/pulse-rust.git
 	branch = main

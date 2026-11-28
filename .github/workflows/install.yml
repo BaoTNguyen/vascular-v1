@@ -149,7 +149,7 @@ jobs:
       - name: clone from GitHub, as a stranger would
         run: |
           for r in ${{ matrix.repo }} ${{ matrix.siblings }}; do
-            git clone --depth 1 "https://github.com/BaoTNguyen/$r"
+            git clone --depth 1 "https://github.com/BaoTNguyen/$r-python" "$r"   # repos carry their language; folders keep the plain name
           done
       - working-directory: ${{ matrix.repo }}
         run: ${{ matrix.test || 'uv sync && uv run pytest -q' }}
